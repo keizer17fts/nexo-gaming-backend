@@ -1,0 +1,1 @@
+-- Los datos de Nexo se cargan en su migración propia.
