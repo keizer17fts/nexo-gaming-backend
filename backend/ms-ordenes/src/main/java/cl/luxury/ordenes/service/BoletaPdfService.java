@@ -26,7 +26,14 @@ public class BoletaPdfService {
             documento.addPage(pagina);
             float y = 790;
             try (PDPageContentStream contenido = new PDPageContentStream(documento, pagina)) {
-                y = linea(contenido, "LUXURY PERFUMERIA", 18, y);
+                contenido.setNonStrokingColor(37, 99, 235);
+                y = linea(contenido, "NEXO GAMING", 22, y);
+                contenido.setNonStrokingColor(21, 35, 59);
+                y = linea(contenido, "nexogamingcl@gmail.com", 10, y);
+                contenido.setStrokingColor(220, 228, 240);
+                contenido.moveTo(45, y + 3);
+                contenido.lineTo(pagina.getMediaBox().getWidth() - 45, y + 3);
+                contenido.stroke();
                 y = linea(contenido, "Comprobante de compra - Pedido #" + orden.getId(), 12, y - 7);
                 y = linea(contenido, "Fecha: " + DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")
                         .withZone(ZoneId.of("America/Santiago")).format(orden.getFecha()), 10, y);
@@ -45,7 +52,10 @@ public class BoletaPdfService {
                 y -= 12;
                 y = linea(contenido, "Subtotal: " + pesos(orden.getSubtotal()), 11, y);
                 y = linea(contenido, "Descuento: " + pesos(orden.getDescuento()), 11, y);
+                contenido.setNonStrokingColor(37, 99, 235);
                 linea(contenido, "TOTAL PAGADO: " + pesos(orden.getTotal()), 14, y - 4);
+                contenido.setNonStrokingColor(82, 98, 124);
+                linea(contenido, "Comprobante de compra simulada - Proyecto academico", 9, 40);
             }
             documento.save(salida);
             return salida.toByteArray();

@@ -42,11 +42,11 @@ public class SeguimientoCorreoService {
             MimeMessageHelper helper = new MimeMessageHelper(mensaje, "UTF-8");
             if (remitente != null && !remitente.isBlank()) helper.setFrom(remitente);
             helper.setTo(orden.getCliente().getCorreo());
-            helper.setSubject("Luxury Perfumería - Pedido #" + orden.getId() + ": " + evento.estado());
+            helper.setSubject("Nexo Gaming - Pedido #" + orden.getId() + ": " + evento.estado());
             helper.setText("Hola " + orden.getCliente().getNombre() + ",\n\n"
                     + "El estado de tu pedido #" + orden.getId() + " cambió a: " + evento.estado() + ".\n"
                     + "Puedes revisar el seguimiento desde Mi cuenta > Mis pedidos.\n\n"
-                    + "Luxury Perfumería", false);
+                    + "Nexo Gaming", false);
             correo.send(mensaje);
             log.info("Aviso de seguimiento enviado para orden {}", orden.getId());
         } catch (Exception ex) {

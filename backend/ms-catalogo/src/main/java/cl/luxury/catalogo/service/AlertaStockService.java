@@ -63,10 +63,10 @@ public class AlertaStockService {
                 SimpleMailMessage mensaje = new SimpleMailMessage();
                 if (remitente != null && !remitente.isBlank()) mensaje.setFrom(remitente);
                 mensaje.setTo(alerta.getCorreo());
-                mensaje.setSubject("Luxury Perfumería - ¡Volvió " + producto.getNombre() + "!");
+                mensaje.setSubject("Nexo Gaming - ¡Volvió " + producto.getNombre() + "!");
                 mensaje.setText("Hola,\n\nEl perfume " + producto.getNombre()
-                        + " vuelve a estar disponible en Luxury Perfumería.\n"
-                        + "Visítanos para revisar su disponibilidad.\n\nLuxury Perfumería");
+                        + " vuelve a estar disponible en Nexo Gaming.\n"
+                        + "Visítanos para revisar su disponibilidad.\n\nNexo Gaming");
                 correo.send(mensaje);
                 transacciones.executeWithoutResult(status -> {
                     alertas.findById(alerta.getId()).ifPresent(a -> { a.setEnviada(true); alertas.save(a); });

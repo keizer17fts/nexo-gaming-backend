@@ -28,3 +28,8 @@ No se certificó JDK 25. Los importes siguen siendo enteros CLP.
 Los precios, stock inicial y pagos son de demostración.
 Los documentos ERS, manual y anexos de evaluación no se actualizaron aquí.
 No interpretar estas pruebas como certificación total de la pauta.
+
+
+Correcciones de interfaz y marca Nexo Gaming (11/12/2026)
+Corregido nombre y encabezado del PDF, nombre de descarga y adjunto, y marca en correos y OpenAPI. Se agregaron aserciones de marca a BoletaPdfServiceTest. No se ejecuto Maven ni se conecto a Cloud SQL desde este entorno. No se modificaron migraciones, credenciales ni configuracion de conexion.
+Los archivos .env originales no se incluyen: conservar los propios al actualizar el repositorio.

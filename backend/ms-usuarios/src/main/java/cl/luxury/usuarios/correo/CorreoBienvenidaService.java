@@ -38,17 +38,17 @@ public class CorreoBienvenidaService {
             MimeMessageHelper helper = new MimeMessageHelper(mensaje, "UTF-8");
             helper.setFrom(remitente);
             helper.setTo(evento.correo());
-            helper.setSubject("¡Bienvenido a Luxury Perfumería!");
+            helper.setSubject("¡Bienvenido a Nexo Gaming!");
             String nombre = escaparHtml(evento.nombre());
             String html = "<div style='background:#101010;padding:32px;font-family:Arial,sans-serif;color:#f5f1e8'>"
                     + "<div style='max-width:580px;margin:auto;border:1px solid #b99752;padding:30px'>"
-                    + "<h1 style='color:#d6b46c;letter-spacing:2px'>LUXURY PERFUMERÍA</h1>"
+                    + "<h1 style='color:#2563eb;letter-spacing:2px'>NEXO GAMING</h1>"
                     + "<h2 style='color:#ffffff'>¡Bienvenido a Luxury!</h2>"
                     + "<p>Hola, " + nombre + ":</p>"
                     + "<p>Tu cuenta se ha creado correctamente. Ya puedes explorar nuestras fragancias, "
                     + "guardar favoritos y realizar compras.</p>"
-                    + "<p>¡Gracias por formar parte de Luxury Perfumería!</p>"
-                    + "<p style='color:#d6b46c'>La elegancia comienza con una fragancia.</p>"
+                    + "<p>¡Gracias por formar parte de Nexo Gaming!</p>"
+                    + "<p style='color:#2563eb'>La elegancia comienza con una fragancia.</p>"
                     + "</div></div>";
             helper.setText(html, true);
             correo.send(mensaje);

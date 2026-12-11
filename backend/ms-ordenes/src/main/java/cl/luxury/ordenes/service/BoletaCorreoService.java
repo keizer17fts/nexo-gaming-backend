@@ -116,7 +116,7 @@ public class BoletaCorreoService {
                 helper.setSubject("Nexo Gaming · Comprobante de compra #" + orden.getId());
                 helper.setText("Hola " + orden.getCliente().getNombre() + ",\n\nAdjuntamos el comprobante PDF de tu compra #" + orden.getId()
                         + ".\n\nGracias por elegir Nexo Gaming.", false);
-                helper.addAttachment("boleta-maison-luxury-" + orden.getId() + ".pdf",
+                helper.addAttachment("boleta-nexo-gaming-" + orden.getId() + ".pdf",
                         new org.springframework.core.io.ByteArrayResource(pdf.generar(orden)), "application/pdf");
                 correo.send(mensaje);
                 envio.setEstado("ENVIADO");

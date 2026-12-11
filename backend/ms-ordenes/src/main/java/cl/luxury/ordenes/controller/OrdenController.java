@@ -71,7 +71,7 @@ public class OrdenController {
         try {
             byte[] pdf = boletaPdfService.generar(orden);
             return ResponseEntity.ok()
-                    .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=boleta-luxury-" + id + ".pdf")
+                    .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=boleta-nexo-gaming-" + id + ".pdf")
                     .contentType(MediaType.APPLICATION_PDF)
                     .contentLength(pdf.length)
                     .body(pdf);

@@ -15,12 +15,12 @@ public class OpenApiConfig {
             .components(new io.swagger.v3.oas.models.Components().addSecuritySchemes("BearerJWT",
                 new io.swagger.v3.oas.models.security.SecurityScheme().type(io.swagger.v3.oas.models.security.SecurityScheme.Type.HTTP).scheme("bearer").bearerFormat("JWT")))
             .addSecurityItem(new io.swagger.v3.oas.models.security.SecurityRequirement().addList("BearerJWT"))
-            .info(new Info().title("Luxury Perfumería - API Catálogo")
+            .info(new Info().title("Nexo Gaming - API Catálogo")
                 .version("1.0.0")
                 .description("Productos, categorías, ofertas, cupones, reseñas y alertas de inventario.\n\nCRUD REST: GET consulta, POST crea (201), PUT reemplaza, PATCH actualiza parcialmente y DELETE elimina (204). " +
                              "Respuestas de error comunes: 400 solicitud inválida, 404 recurso inexistente y 409 conflicto. " +
                              "Las operaciones de pedidos, autenticación y alertas tienen reglas propias; consultar cada endpoint.")
-                .contact(new Contact().name("Proyecto universitario Luxury Perfumería")))
+                .contact(new Contact().name("Proyecto universitario Nexo Gaming")))
             .addServersItem(new Server().url("http://localhost:8081").description("Microservicio local"))
             .addServersItem(new Server().url("http://localhost:8080").description("API Gateway"));
     }
