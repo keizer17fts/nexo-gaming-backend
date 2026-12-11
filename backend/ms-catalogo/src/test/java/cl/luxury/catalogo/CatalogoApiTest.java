@@ -99,7 +99,7 @@ class CatalogoApiTest {
 
     @Test
     void crearConCodigoRepetidoResponde409() throws Exception {
-        String cuerpo = "{\"codigo\":\"LUX010\",\"marca\":\"X\",\"nombre\":\"Repetido\",\"precio\":1000}";
+        String cuerpo = "{\"codigo\":\"LUX010\",\"marca\":\"X\",\"nombre\":\"Repetido\",\"categoria\":\"intensos\",\"precio\":1000}";
         mvc.perform(post("/api/v1/productos").contentType(MediaType.APPLICATION_JSON).content(cuerpo))
                 .andExpect(status().isConflict());
     }

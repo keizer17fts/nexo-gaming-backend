@@ -36,7 +36,7 @@ public class Producto {
     private Long id;
 
     @NotBlank
-    @Size(max = 30)
+    @Size(min = 3, max = 30)
     private String codigo;
 
     @Min(0)
@@ -47,7 +47,7 @@ public class Producto {
     private String marca;
 
     @NotBlank
-    @Size(max = 150)
+    @Size(max = 100)
     private String nombre;
 
     @NotNull
@@ -63,6 +63,7 @@ public class Producto {
     private Integer stockCritico = 2;
 
     /** Id (slug) de la categoría. */
+    @NotBlank
     @Column(name = "categoria_id")
     private String categoria;
 
@@ -75,6 +76,7 @@ public class Producto {
     @Column(length = 500)
     private String imagen;
 
+    @Size(max = 500)
     @Column(length = 4000)
     private String descripcion;
 
@@ -148,4 +150,12 @@ public class Producto {
     private JsonNode especificaciones;
     @Column(length = 500)
     private String fuente;
+
+    @jakarta.persistence.Transient
+    @com.fasterxml.jackson.annotation.JsonProperty(access = com.fasterxml.jackson.annotation.JsonProperty.Access.READ_ONLY)
+    private Integer precioFinal;
+    @jakarta.persistence.Transient
+    @com.fasterxml.jackson.annotation.JsonProperty(access = com.fasterxml.jackson.annotation.JsonProperty.Access.READ_ONLY)
+    private Integer descuentoOferta;
+
 }

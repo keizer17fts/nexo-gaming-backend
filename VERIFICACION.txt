@@ -1,0 +1,30 @@
+VERIFICACIÓN — NEXO GAMING
+10 de diciembre de 2026. JDK 21, Node y Chrome Headless 131.
+
+RESULTADOS AUTOMATIZADOS
+Backend: 112 pruebas aprobadas, sin errores ni omisiones.
+Catálogo: 26; usuarios: 45; órdenes: 38; gateway: 3.
+Incluye pruebas unitarias de servicios y pruebas de integración/API.
+Frontend: 37 pruebas Vitest y 18 Jasmine/Karma aprobadas.
+Compilación Vite y empaquetado Maven satisfactorios.
+No se ha calculado un porcentaje global de cobertura.
+
+INTEGRACIÓN LOCAL
+Cuatro servicios reales, gateway y frontend, con H2 temporal aislado.
+Migraciones V1 a V10 de catálogo ejecutadas en una base vacía.
+23 variantes disponibles; oferta 15% calculada por el servidor.
+Login administrador; acceso a mensajes; creación anónima rechazada (401).
+Compra con descuento creada (201), total correcto y stock descontado una vez.
+Compra con precio adulterado rechazada (400).
+Inicio, catálogo, detalle, categorías, ofertas y blog a 1440 y 390 píxeles:
+sin desbordamiento horizontal ni errores JavaScript en el recorrido.
+Acceso a dashboard, productos, ofertas, mensajes y reportes con sesión admin.
+Fotos de los nuevos productos revisadas para coincidir con la variante/color.
+
+LÍMITES
+No se probó Google con una cuenta real, SMTP real ni PostgreSQL externo.
+Google y rechazo del correo duplicado tienen pruebas automatizadas existentes.
+No se certificó JDK 25. Los importes siguen siendo enteros CLP.
+Los precios, stock inicial y pagos son de demostración.
+Los documentos ERS, manual y anexos de evaluación no se actualizaron aquí.
+No interpretar estas pruebas como certificación total de la pauta.

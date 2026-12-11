@@ -1,0 +1,100 @@
+NEXO GAMING — BACKEND
+Spring Boot 3.3.5, Maven, JWT, Flyway y bases relacionales.
+Equipo: Felipe Gajardo, Matías Mendoza y Emilio Valenzuela.
+
+REQUISITOS
+JDK 21 recomendado y comprobado. El iniciador también detecta JDK 25, cuya
+compatibilidad completa no se ha certificado con esta entrega. Maven en PATH.
+No basta con tener un JRE: debe existir javac.
+
+INICIO RÁPIDO (POWERSHELL, EN ESTA CARPETA)
+Unblock-File .\iniciar-backend.ps1
+.\iniciar-backend.ps1
+El script crea .env si falta, genera una clave JWT compartida y abre 4 terminales.
+La clave generada permanece en .env: no compartir ni publicar ese archivo.
+Por defecto se usan bases H2 persistentes nuevas de Nexo; no requiere autorizar IP.
+
+INICIO MANUAL
+Abre una terminal en cada carpeta y ejecuta los comandos correspondientes.
+Primero, desde la raíz, crea la configuración:
+. .\preparar-entorno.ps1
+
+Terminal 1:
+cd backend\ms-catalogo
+. ..\..\preparar-entorno.ps1
+mvn spring-boot:run
+
+Terminal 2 (desde raíz):
+cd backend\ms-usuarios
+. ..\..\preparar-entorno.ps1
+mvn spring-boot:run
+
+Terminal 3 (desde raíz):
+cd backend\ms-ordenes
+. ..\..\preparar-entorno.ps1
+mvn spring-boot:run
+
+Terminal 4 (desde raíz):
+cd backend\gateway
+. ..\..\preparar-entorno.ps1
+mvn spring-boot:run
+
+Si el JDK activo no es el deseado, antes de Maven:
+$env:JAVA_HOME="C:\Program Files\Java\jdk-21.0.10"
+$env:Path="$env:JAVA_HOME\bin;$env:Path"
+mvn -version
+Ajusta la ruta a la instalación real del equipo.
+
+CACHÉ DE MAVEN
+El iniciador utiliza $env:LOCALAPPDATA\NexoGaming\maven-repository.
+Para reutilizarla manualmente, sustituye el último comando por:
+mvn "-Dmaven.repo.local=$env:LOCALAPPDATA\NexoGaming\maven-repository" spring-boot:run
+Mantén toda la propiedad entre comillas. No compartas una caché de otro usuario
+sin permisos. Un HTTP 429 es una limitación de descargas del repositorio; espera
+antes de repetir. La caché solo evita descargar lo que ya está disponible.
+
+PUERTOS
+Gateway 8080; catálogo 8081; usuarios 8082; órdenes 8083.
+API pública: http://localhost:8080/api/v1/productos
+Swagger: http://localhost:8081/swagger-ui.html
+         http://localhost:8082/swagger-ui.html
+         http://localhost:8083/swagger-ui.html
+Detener: Ctrl+C en cada terminal. No iniciar dos instancias del mismo servicio.
+
+CUENTAS DE DEMOSTRACIÓN (SEED_USUARIOS=true, BASE NUEVA)
+Administrador: admin@duoc.cl / admin123
+Vendedor: vendedor@duoc.cl / vende123
+Cliente: cliente@gmail.com / cliente123
+
+POSTGRESQL OPCIONAL
+Configura NEXO_PG_URL, NEXO_PG_USER y NEXO_PG_PASSWORD en .env y ejecuta:
+.\iniciar-backend.ps1 -Postgres
+Los esquemas son nexo_catalogo, nexo_usuarios y nexo_ordenes. El usuario debe
+poder crearlos. Usa una base nueva; no apuntes a esquemas de Maison.
+La conexión a PostgreSQL externo requiere que la red y el servidor permitan
+el acceso. Este perfil está incluido, pero no se probó con una cuenta externa.
+
+GOOGLE Y CORREO
+GOOGLE_CLIENT_ID debe coincidir con VITE_GOOGLE_CLIENT_ID del frontend.
+Google verifica el token en servidor y crea una cuenta sin RUT ni clave local.
+El mismo correo no puede registrarse nuevamente como una cuenta normal.
+MAIL_ENABLED=false permite trabajar sin SMTP. Para enviar correos, configura
+SMTP_USER, SMTP_PASSWORD (clave de aplicación), MAIL_FROM y MAIL_ENABLED=true.
+No se incluyen credenciales privadas. Google real y SMTP requieren prueba con
+las credenciales del equipo; las pruebas automatizadas usan dobles controlados.
+
+PRUEBAS
+Desde cada una de las cuatro carpetas:
+mvn test
+Para compilar y empaquetar:
+mvn package
+Ver detalle y límites de verificación en VERIFICACION.txt.
+
+ESTRUCTURA
+backend/shared: seguridad JWT compartida.
+backend/ms-catalogo: productos, categorías, variantes, stock y cupones.
+backend/ms-usuarios: cuentas, Google y correo de bienvenida.
+backend/ms-ordenes: pedidos, validación comercial, boleta PDF y correo.
+backend/gateway: rutas hacia los microservicios y CORS.
+Flyway crea el esquema al iniciar. Los datos H2 permanecen en data de cada micro.
+No subir .env, target ni las bases de data a GitHub.

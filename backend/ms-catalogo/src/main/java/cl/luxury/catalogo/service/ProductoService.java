@@ -62,13 +62,20 @@ public class ProductoService {
                         cb.like(cb.lower(root.get("marca")), patron)));
             }
         }
-        return productos.findAll(spec, Sort.by("id"));
+        List<Producto> lista = productos.findAll(spec, Sort.by("id"));
+        var vigentes = ofertas.findByActivaOrderByIdAsc(true).stream()
+                .filter(o -> o.getVigenteHasta() == null || !o.getVigenteHasta().isBefore(java.time.LocalDate.now()))
+                .toList();
+        lista.forEach(p -> aplicarPrecio(p, vigentes));
+        return lista;
     }
 
     @Transactional(readOnly = true)
     public Producto obtener(Long id) {
-        return productos.findById(id)
+        Producto p = productos.findById(id)
                 .orElseThrow(() -> new NoEncontradoException("No existe el producto " + id));
+        aplicarPrecio(p, ofertas.findByActivaOrderByIdAsc(true));
+        return p;
     }
 
     @Transactional
@@ -118,6 +125,14 @@ public class ProductoService {
         obtener(id);
         ofertas.deleteByProductoId(id);
         productos.deleteById(id);
+    }
+
+    private void aplicarPrecio(Producto p, List<cl.luxury.catalogo.model.Oferta> lista) {
+        int descuento = lista.stream().filter(o -> o.getProductoId().equals(p.getId()))
+                .filter(o -> o.getVigenteHasta() == null || !o.getVigenteHasta().isBefore(java.time.LocalDate.now()))
+                .mapToInt(cl.luxury.catalogo.model.Oferta::getDescuento).max().orElse(0);
+        p.setDescuentoOferta(descuento);
+        p.setPrecioFinal((int) Math.round(p.getPrecio() * (1 - descuento / 100.0)));
     }
 
     private void validarReglas(Producto p) {

@@ -69,4 +69,30 @@ class ProductoServiceTest {
         when(productos.save(any())).thenAnswer(i -> i.getArgument(0));
         servicio.actualizar(1L, producto()); verifyNoInteractions(alertas);
     }
+
+    @Test void aplicaMayorOfertaVigenteSinCambiarPrecioBase() {
+        Producto p = producto(); p.setId(1L);
+        when(productos.findById(1L)).thenReturn(Optional.of(p));
+        when(ofertas.findByActivaOrderByIdAsc(true)).thenReturn(java.util.List.of(oferta(15, null), oferta(25, java.time.LocalDate.now())));
+        Producto r = servicio.obtener(1L);
+        assertEquals(28000, r.getPrecio());
+        assertEquals(21000, r.getPrecioFinal());
+        assertEquals(25, r.getDescuentoOferta());
+        verify(productos, never()).save(any());
+    }
+    @Test void ignoraOfertasVencidas() {
+        Producto p=producto(); p.setId(1L);
+        when(productos.findById(1L)).thenReturn(Optional.of(p));
+        when(ofertas.findByActivaOrderByIdAsc(true)).thenReturn(java.util.List.of(oferta(50, java.time.LocalDate.now().minusDays(1))));
+        assertEquals(28000, servicio.obtener(1L).getPrecioFinal());
+    }
+    @Test void noAplicaOfertaDeOtraVariante() {
+        Producto p=producto(); p.setId(2L);
+        when(productos.findById(2L)).thenReturn(Optional.of(p));
+        when(ofertas.findByActivaOrderByIdAsc(true)).thenReturn(java.util.List.of(oferta(50, null)));
+        assertEquals(28000, servicio.obtener(2L).getPrecioFinal());
+    }
+    private cl.luxury.catalogo.model.Oferta oferta(int porcentaje, java.time.LocalDate hasta) {
+        var o=new cl.luxury.catalogo.model.Oferta(); o.setProductoId(1L);o.setDescuento(porcentaje);o.setActiva(true);o.setVigenteHasta(hasta);return o;
+    }
 }
